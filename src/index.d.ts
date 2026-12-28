@@ -73,6 +73,7 @@ export class Chunk {
   documentId: string;
   documentName: string;
   documentKeyword: string;
+  documentMetadata?: Record<string, unknown>;
   importantKeywords: string[];
   questions: string[];
   tagKeywords: string[];

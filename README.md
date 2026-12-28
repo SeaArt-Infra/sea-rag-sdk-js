@@ -115,6 +115,8 @@ const result = await client.retrieval.search({
 });
 ```
 
+On servers that support document metadata, set `include_metadata: true` and optionally `metadata_fields: ["author", "url"]` in the retrieval body. Read the returned fields from `result.data.chunks[i].documentMetadata`; it is `undefined` when the server omits metadata.
+
 Use `client.chunks.list()`, `get()`, `create()`, `update()`, and `delete()` for manual curation. The SDK URL-escapes resource identifiers.
 
 ## Chat Completion And Streaming

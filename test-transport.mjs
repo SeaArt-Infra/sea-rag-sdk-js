@@ -145,6 +145,26 @@ test("adds the project id header from a JSON payload", async () => {
   assert.equal(JSON.parse(captured.options.body).project_id, "project_1");
 });
 
+test("passes retrieval metadata options and exposes optional document metadata", async () => {
+  const metadata = { author: "Jane Doe", year: 2024, tags: ["travel"], active: true };
+  const payload = { question: "hello", include_metadata: true, metadata_fields: Object.keys(metadata) };
+  let body;
+  globalThis.fetch = async (_url, options) => {
+    body = JSON.parse(options.body);
+    return jsonResponse({ code: 0, data: { chunks: [
+      { id: "a", document_metadata: metadata },
+      { id: "b" },
+    ] } });
+  };
+
+  const client = new SeaRAGClient({ endpoint: "https://gateway.example" });
+  const { data: { chunks: [first, second] } } = await client.retrieval.search(payload);
+  assert.deepEqual(body, payload);
+  assert.deepEqual(first.documentMetadata, metadata);
+  assert.equal(first.document_metadata, first.documentMetadata);
+  assert.equal(second.documentMetadata, undefined);
+});
+
 test("throws APIError for non-zero RAGFlow response code", async () => {
   globalThis.fetch = async () => jsonResponse({ code: 102, message: "dataset_ids is required" });
   const client = new SeaRAGClient({ endpoint: "https://gateway.example" });

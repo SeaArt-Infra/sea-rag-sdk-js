@@ -92,6 +92,10 @@ export class Chunk {
     this.documentId = textValue(raw.document_id ?? raw.documentId);
     this.documentName = textValue(raw.document_name ?? raw.documentName);
     this.documentKeyword = textValue(raw.document_keyword ?? raw.documentKeyword);
+    const metadata = raw.document_metadata ?? raw.documentMetadata;
+    this.documentMetadata = metadata !== null && typeof metadata === "object" && !Array.isArray(metadata)
+      ? metadata
+      : undefined;
     this.importantKeywords = textArray(raw.important_keywords ?? raw.importantKeywords);
     this.questions = textArray(raw.questions);
     this.tagKeywords = textArray(raw.tag_kwd ?? raw.tagKeywords);
